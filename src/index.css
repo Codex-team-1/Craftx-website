@@ -1,0 +1,228 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode palette mapped strictly to CraftX Design System v1.0 */
+    --cx-bg: 255 255 255;
+    --cx-bg-subtle: 246 247 250;
+    --cx-surface: 255 255 255;
+    --cx-surface-muted: 236 238 244;
+    --cx-border: 213 217 227;
+    --cx-fg: 15 23 41;
+    --cx-fg-muted: 71 80 105;
+    --cx-fg-subtle: 138 147 168;
+
+    --cx-accent: 42 79 214;
+    --cx-accent-hover: 30 58 158;
+    --cx-accent-text: 42 79 214;
+    --cx-accent-soft: 238 242 255;
+    --cx-accent-soft-border: 220 228 255;
+    --cx-xblue: 63 107 250;
+
+    --cx-inverse-bg: 15 23 41;
+    --cx-inverse-fg: 255 255 255;
+
+    --cx-success: 18 128 92;
+    --cx-success-soft: 229 246 239;
+    --cx-warning: 180 83 9;
+    --cx-warning-soft: 254 243 231;
+    --cx-danger: 198 40 40;
+    --cx-danger-soft: 253 236 236;
+
+    --cx-shadow-raised: 0 8px 24px rgba(15, 23, 41, 0.1);
+    --cx-duration-fast: 150ms;
+    --cx-duration-base: 240ms;
+    --cx-duration-slow: 360ms;
+    --cx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    color-scheme: light;
+  }
+
+  .dark {
+    /* Dark mode surface hierarchy derived from Ink 950 / Ink 800 */
+    --cx-bg: 15 23 41;
+    --cx-bg-subtle: 20 30 52;
+    --cx-surface: 27 38 64;
+    --cx-surface-muted: 37 51 84;
+    --cx-border: 50 66 105;
+    --cx-fg: 246 247 250;
+    --cx-fg-muted: 213 217 227;
+    --cx-fg-subtle: 138 147 168;
+
+    --cx-accent: 42 79 214;
+    --cx-accent-hover: 63 107 250;
+    --cx-accent-text: 138 168 255;
+    --cx-accent-soft: 26 42 84;
+    --cx-accent-soft-border: 45 71 140;
+    --cx-xblue: 63 107 250;
+
+    --cx-inverse-bg: 246 247 250;
+    --cx-inverse-fg: 15 23 41;
+
+    --cx-success: 52 211 153;
+    --cx-success-soft: 16 58 45;
+    --cx-warning: 251 191 36;
+    --cx-warning-soft: 66 42 15;
+    --cx-danger: 248 113 113;
+    --cx-danger-soft: 72 24 28;
+
+    --cx-shadow-raised: 0 10px 28px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: rgb(var(--cx-bg));
+    color: rgb(var(--cx-fg));
+    font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    line-height: 1.625;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    color: rgb(var(--cx-fg));
+  }
+
+  /* Arabic typography rules: IBM Plex Sans Arabic, no uppercase/letter-spacing, +10% line-height */
+  html[lang='ar'] body,
+  html[dir='rtl'] body {
+    font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+    line-height: 1.875rem;
+    letter-spacing: 0 !important;
+  }
+
+  html[lang='ar'] h1,
+  html[lang='ar'] h2,
+  html[lang='ar'] h3,
+  html[lang='ar'] h4,
+  html[dir='rtl'] h1,
+  html[dir='rtl'] h2,
+  html[dir='rtl'] h3,
+  html[dir='rtl'] h4 {
+    font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    line-height: 1.35;
+  }
+
+  html[lang='ar'] *,
+  html[dir='rtl'] * {
+    letter-spacing: 0 !important;
+  }
+
+  /* Consistent CraftX focus-visible ring: 3px Blue 400 at 40%, 2px offset */
+  :focus-visible {
+    outline: 3px solid rgba(63, 107, 250, 0.4);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Page container: max 1200px, 24px mobile gutter / 64px desktop gutter */
+  .cx-container {
+    width: 100%;
+    max-width: calc(1200px + 48px);
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  @media (min-width: 1024px) {
+    .cx-container {
+      max-width: calc(1200px + 128px);
+      padding-inline: 64px;
+    }
+  }
+
+  /* Signature CraftX cut-corner card: 16px radius with top inline-end cut to 4px (flips in RTL) */
+  .cx-cut-card {
+    border-radius: 16px;
+    border-start-end-radius: 4px;
+  }
+
+  /* Mirror directional icons automatically in RTL */
+  .rtl-flip {
+    transition: transform var(--cx-duration-fast) var(--cx-ease);
+  }
+
+  [dir='rtl'] .rtl-flip {
+    transform: scaleX(-1);
+  }
+
+  /* Continuous horizontal marquee for trusted clients strip */
+  @keyframes cx-marquee {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .cx-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: cx-marquee 22s linear infinite;
+  }
+
+  .cx-marquee-group:hover .cx-marquee-track,
+  .cx-marquee-group:focus-within .cx-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .cx-marquee-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 10%,
+      black 90%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 10%,
+      black 90%,
+      transparent 100%
+    );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cx-marquee-track {
+      animation: none;
+    }
+  }
+}

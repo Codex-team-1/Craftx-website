@@ -1,0 +1,31 @@
+import * as React from 'react';
+import { cn } from '@/lib/utils';
+
+export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+  error?: boolean;
+}
+
+export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
+  ({ className, error = false, ...props }, ref) => {
+    return (
+      <textarea
+        ref={ref}
+        aria-invalid={error || undefined}
+        className={cn(
+          'flex min-h-[120px] w-full rounded-control border bg-bg-subtle px-4 py-3 text-body text-fg',
+          'placeholder:text-fg-subtle transition-colors duration-fast ease-craft',
+          'hover:border-ink-400/70',
+          'focus-visible:outline-none focus-visible:bg-surface focus-visible:ring-[3px] focus-visible:ring-xblue/40 focus-visible:ring-offset-0',
+          'disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-fg-subtle disabled:opacity-70',
+          error
+            ? 'border-danger bg-surface focus-visible:border-danger focus-visible:ring-danger/25'
+            : 'border-border focus-visible:border-xblue',
+          className,
+        )}
+        {...props}
+      />
+    );
+  },
+);
+
+Textarea.displayName = 'Textarea';
