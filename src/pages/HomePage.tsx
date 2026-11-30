@@ -5,7 +5,6 @@ import { CTABanner } from '@/components/sections/CTABanner';
 import { FaqSection } from '@/components/sections/FaqSection';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { PortfolioSection } from '@/components/sections/PortfolioSection';
-import { PricingSection } from '@/components/sections/PricingSection';
 import { ProcessTimeline } from '@/components/sections/ProcessTimeline';
 import { ServicesSection } from '@/components/sections/ServicesSection';
 import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
@@ -42,7 +41,6 @@ export function HomePage() {
         addressCountry: 'DZ',
       },
       areaServed: 'DZ',
-      priceRange: 'DZD',
     },
   ];
 
@@ -62,7 +60,6 @@ export function HomePage() {
       <ProcessTimeline />
       <AboutPreviewSection />
       <TestimonialsSection />
-      <PricingSection />
       <FaqSection />
       <CTABanner />
     </>

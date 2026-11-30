@@ -6,6 +6,8 @@ export interface SmartImageProps {
   alt: string;
   width: number;
   height: number;
+  srcSet?: string;
+  sizes?: string;
   className?: string;
   fallbackLabel?: string;
   fallbackClassName?: string;
@@ -14,7 +16,7 @@ export interface SmartImageProps {
 }
 
 /**
- * Image component with explicit dimensions, lazy loading, and a clean CraftX
+ * Image component with explicit dimensions, responsive hints, lazy loading, and a clean CraftX
  * branded placeholder or custom visual artwork fallback when local asset files are absent.
  */
 export function SmartImage({
@@ -22,6 +24,8 @@ export function SmartImage({
   alt,
   width,
   height,
+  srcSet,
+  sizes,
   className,
   fallbackLabel,
   fallbackClassName,
@@ -30,7 +34,7 @@ export function SmartImage({
 }: SmartImageProps) {
   const [hasError, setHasError] = useState(false);
 
-  if (hasError) {
+  if (!src || hasError) {
     if (fallbackNode) {
       return (
         <div role="img" aria-label={alt} className={cn('h-full w-full', className)}>
@@ -63,6 +67,8 @@ export function SmartImage({
   return (
     <img
       src={src}
+      srcSet={srcSet}
+      sizes={sizes}
       alt={alt}
       width={width}
       height={height}

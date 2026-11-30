@@ -64,10 +64,19 @@ const config: Config = {
         arabic: ['"IBM Plex Sans Arabic"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        display: ['3.5rem', { lineHeight: '3.75rem', fontWeight: '700', letterSpacing: '-0.02em' }],
-        h1: ['2.5rem', { lineHeight: '2.75rem', fontWeight: '700', letterSpacing: '-0.02em' }],
-        h2: ['1.75rem', { lineHeight: '2.125rem', fontWeight: '700', letterSpacing: '-0.015em' }],
-        h3: ['1.25rem', { lineHeight: '1.75rem', fontWeight: '700' }],
+        display: [
+          'clamp(2.125rem, 1.625rem + 2.5vw, 3.5rem)',
+          { lineHeight: '1.1', fontWeight: '700', letterSpacing: '-0.02em' },
+        ],
+        h1: [
+          'clamp(1.625rem, 1.3rem + 1.6vw, 2.5rem)',
+          { lineHeight: '1.15', fontWeight: '700', letterSpacing: '-0.02em' },
+        ],
+        h2: [
+          'clamp(1.375rem, 1.24rem + 0.68vw, 1.75rem)',
+          { lineHeight: '1.22', fontWeight: '700', letterSpacing: '-0.015em' },
+        ],
+        h3: ['1.25rem', { lineHeight: '1.4', fontWeight: '700' }],
         body: ['1rem', { lineHeight: '1.625rem', fontWeight: '400' }],
         small: ['0.875rem', { lineHeight: '1.375rem', fontWeight: '400' }],
         caption: ['0.75rem', { lineHeight: '1.125rem', fontWeight: '500' }],
@@ -82,6 +91,7 @@ const config: Config = {
       },
       boxShadow: {
         raised: 'var(--cx-shadow-raised)',
+        'glow-xblue': 'var(--cx-glow-xblue)',
         'focus-ring': '0 0 0 2px rgb(var(--cx-bg)), 0 0 0 5px rgba(63, 107, 250, 0.4)',
       },
       transitionDuration: {
@@ -101,10 +111,30 @@ const config: Config = {
           from: { height: 'var(--radix-accordion-content-height)' },
           to: { height: '0' },
         },
+        'cx-shimmer': {
+          '0%': { backgroundPosition: '200% 0' },
+          '100%': { backgroundPosition: '-200% 0' },
+        },
+        'cx-aurora': {
+          '0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
+          '50%': { transform: 'translate3d(2%, -3%, 0) scale(1.06)' },
+        },
+        'cx-float': {
+          '0%, 100%': { transform: 'translate3d(0, 0, 0)' },
+          '50%': { transform: 'translate3d(0, -6px, 0)' },
+        },
+        'cx-beam-spin': {
+          '0%': { transform: 'translate(-50%, -50%) rotate(0deg)' },
+          '100%': { transform: 'translate(-50%, -50%) rotate(360deg)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 240ms cubic-bezier(0.22, 1, 0.36, 1)',
         'accordion-up': 'accordion-up 240ms cubic-bezier(0.22, 1, 0.36, 1)',
+        shimmer: 'cx-shimmer 4s linear infinite',
+        aurora: 'cx-aurora 14s ease-in-out infinite',
+        float: 'cx-float 6s ease-in-out infinite',
+        'beam-spin': 'cx-beam-spin 7s linear infinite',
       },
     },
   },

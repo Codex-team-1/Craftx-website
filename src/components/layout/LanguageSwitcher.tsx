@@ -1,4 +1,16 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AnimatedLanguagesIcon } from '@/components/icons/AnimatedIcons';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { SUPPORTED_LANGUAGES, type AppLanguage } from '@/i18n';
 import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
@@ -14,56 +26,80 @@ export interface LanguageSwitcherProps {
 }
 
 /**
- * Pill language switcher matching CraftX Design System page 3 navbar.
- * Persists choice to localStorage via i18next languageChanged listener.
+ * Compact modern icon button language switcher opening a dropdown list of available languages.
  */
 export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
   const { i18n, t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const activeLang = (i18n.resolvedLanguage ?? 'en') as AppLanguage;
 
-  const handleSelect = (lang: AppLanguage) => {
-    if (lang === activeLang) {
+  const handleSelect = (nextValue: string) => {
+    const lang = nextValue as AppLanguage;
+    if (lang === activeLang || !SUPPORTED_LANGUAGES.includes(lang)) {
       return;
     }
     void i18n.changeLanguage(lang);
     trackEvent('language_change', { from: activeLang, to: lang });
   };
 
+  const activeMeta = LANGUAGE_LABELS[activeLang];
+
   return (
-    <div
-      role="group"
-      aria-label={t('common.languageLabel')}
-      dir="ltr"
-      className={cn(
-        'inline-flex items-center rounded-full border border-border bg-surface p-1',
-        className,
-      )}
-    >
-      {SUPPORTED_LANGUAGES.map((lang) => {
-        const isActive = activeLang === lang;
-        const meta = LANGUAGE_LABELS[lang];
-        return (
-          <button
-            key={lang}
-            type="button"
-            onClick={() => {
-              handleSelect(lang);
-            }}
-            aria-pressed={isActive}
-            aria-label={meta.nativeName}
-            className={cn(
-              'inline-flex h-7 min-w-[2.25rem] items-center justify-center rounded-full px-2.5 text-caption font-semibold',
-              'transition-colors duration-fast ease-craft',
-              'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-xblue/40',
-              isActive
-                ? 'bg-ink-950 text-white dark:bg-ink-50 dark:text-ink-950'
-                : 'text-fg-muted hover:text-fg',
-            )}
-          >
-            {meta.short}
-          </button>
-        );
-      })}
-    </div>
+    <DropdownMenu open={open} onOpenChange={setOpen}>
+      <DropdownMenuTrigger asChild>
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          aria-label={`${t('common.languageLabel')}: ${activeMeta.nativeName}`}
+          title={`${t('common.languageLabel')} (${activeMeta.short})`}
+          onMouseEnter={() => {
+            setHovered(true);
+          }}
+          onMouseLeave={() => {
+            setHovered(false);
+          }}
+          className={cn(
+            'hover:border-brand-xblue/50 hover:text-accent-text',
+            open && 'border-brand-xblue/60 bg-accent-soft text-accent-text',
+            className,
+          )}
+        >
+          <AnimatedLanguagesIcon size={19} hovered={hovered || open} />
+        </Button>
+      </DropdownMenuTrigger>
+
+      <DropdownMenuContent align="end" className="min-w-[11.5rem]">
+        <DropdownMenuLabel>{t('common.languageLabel')}</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuRadioGroup value={activeLang} onValueChange={handleSelect}>
+          {SUPPORTED_LANGUAGES.map((lang) => {
+            const meta = LANGUAGE_LABELS[lang];
+            const isSelected = lang === activeLang;
+            return (
+              <DropdownMenuRadioItem
+                key={lang}
+                value={lang}
+                className="flex items-center justify-between gap-3"
+              >
+                <span className={cn('font-medium', isSelected && 'font-semibold text-accent-text')}>
+                  {meta.nativeName}
+                </span>
+                <span
+                  dir="ltr"
+                  className={cn(
+                    'ms-auto rounded bg-bg-subtle px-1.5 py-0.5 font-mono text-[10px] font-semibold',
+                    isSelected ? 'bg-accent-soft text-accent-text' : 'text-fg-muted',
+                  )}
+                >
+                  {meta.short}
+                </span>
+              </DropdownMenuRadioItem>
+            );
+          })}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

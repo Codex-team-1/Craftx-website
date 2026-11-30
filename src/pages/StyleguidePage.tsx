@@ -3,9 +3,26 @@ import { ArrowRight, CheckCircle2, Info, Sparkles } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
+import { DottedGlowBackground } from '@/components/backgrounds/DottedGlowBackground';
+import { PageHeroShell } from '@/components/backgrounds/PageHeroShell';
 import { CraftXLogo } from '@/components/brand/CraftXLogo';
+import {
+  AnimatedCodeIcon,
+  AnimatedCompassIcon,
+  AnimatedGlobeIcon,
+  AnimatedLayersIcon,
+  AnimatedPenToolIcon,
+  AnimatedRocketIcon,
+  AnimatedShieldCheckIcon,
+  AnimatedSmartphoneIcon,
+  AnimatedSparklesIcon,
+} from '@/components/icons/AnimatedIcons';
+import { DuotoneIconBadge } from '@/components/icons/DuotoneIconBadge';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
+import { AnimatedNumber } from '@/components/motion/AnimatedNumber';
+import { KineticText, ShinyText } from '@/components/motion/KineticText';
+import { SpotlightCard } from '@/components/motion/SpotlightCard';
 import {
   Accordion,
   AccordionContent,
@@ -13,6 +30,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { Badge } from '@/components/ui/badge';
+import { BeforeAfterShowcase } from '@/components/ui/BeforeAfterShowcase';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -53,7 +71,7 @@ import {
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 const COLOR_SWATCHES = [
   { name: 'Ink 950', hex: '#0F1729', bgClass: 'bg-ink-950' },
@@ -87,18 +105,20 @@ export function StyleguidePage() {
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
-      <div className="cx-container py-12 lg:py-16">
-        {/* Header & quick LTR/RTL + Light/Dark switcher */}
-        <header className="mb-12 flex flex-col gap-6 border-b border-border pb-10 lg:flex-row lg:items-end lg:justify-between">
+      {/* Atmospheric Header Bench */}
+      <PageHeroShell className="py-12 lg:py-16">
+        <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-col gap-3">
             <Badge variant="accent" className="w-fit">
               {t('styleguide.badge')}
             </Badge>
-            <h1 className="font-heading text-h1 text-fg">{t('styleguide.title')}</h1>
+            <h1 className="font-heading text-h1 text-fg">
+              <KineticText text={t('styleguide.title')} />
+            </h1>
             <p className="max-w-2xl text-body text-fg-muted">{t('styleguide.subtitle')}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 rounded-card border border-border bg-bg-subtle p-4">
+          <div className="flex flex-wrap items-center gap-4 rounded-card border border-border bg-surface/85 p-4 backdrop-blur-md">
             <div className="flex items-center gap-2.5">
               <span className="text-caption font-semibold text-fg-muted">
                 {t('styleguide.controls.direction')}:
@@ -113,7 +133,9 @@ export function StyleguidePage() {
             </div>
           </div>
         </header>
+      </PageHeroShell>
 
+      <div className="cx-container py-12 lg:py-16">
         <div className="flex flex-col gap-16">
           {/* 1. Brand Logo & Color Tokens */}
           <section aria-labelledby="sg-colors" className="flex flex-col gap-6">
@@ -122,11 +144,11 @@ export function StyleguidePage() {
             </h2>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <Card className="flex items-center justify-between p-6 bg-white text-ink-950">
+              <Card className="flex flex-wrap items-center justify-between gap-3 bg-white p-6 text-ink-950">
                 <CraftXLogo variant="primary" />
                 <span className="text-caption text-ink-600">Primary · on White / Ink 50</span>
               </Card>
-              <Card className="flex items-center justify-between p-6 bg-ink-950 text-white border-ink-800">
+              <Card className="flex flex-wrap items-center justify-between gap-3 border-ink-800 bg-ink-950 p-6 text-white">
                 <CraftXLogo variant="reverse" />
                 <span className="text-caption text-ink-200">Reverse · on Ink 950</span>
               </Card>
@@ -138,7 +160,7 @@ export function StyleguidePage() {
                   <div className={`h-16 w-full rounded-control ${swatch.bgClass}`} />
                   <div>
                     <p className="text-caption font-semibold text-fg">{swatch.name}</p>
-                    <p className="text-caption text-fg-muted font-mono">{swatch.hex}</p>
+                    <p className="font-mono text-caption text-fg-muted">{swatch.hex}</p>
                   </div>
                 </div>
               ))}
@@ -150,10 +172,12 @@ export function StyleguidePage() {
             <h2 id="sg-typography" className="font-heading text-h2 text-fg">
               {t('styleguide.sections.typography')} ({i18n.language.toUpperCase()})
             </h2>
-            <Card className="p-6 flex flex-col gap-5">
+            <Card className="flex flex-col gap-5 p-6">
               <div>
                 <span className="text-caption text-fg-muted">Display · 56/60</span>
-                <p className="font-heading text-display text-fg">Build products people trust.</p>
+                <p className="font-heading text-display text-fg">
+                  Build products <ShinyText>people trust.</ShinyText>
+                </p>
               </div>
               <div>
                 <span className="text-caption text-fg-muted">H1 · 40/44</span>
@@ -190,7 +214,7 @@ export function StyleguidePage() {
             <h2 id="sg-buttons" className="font-heading text-h2 text-fg">
               {t('styleguide.sections.buttons')}
             </h2>
-            <Card className="p-6 flex flex-col gap-6">
+            <Card className="flex flex-col gap-6 p-6">
               <div className="flex flex-wrap items-center gap-3">
                 <Button variant="primary">
                   {t('common.startProject')}
@@ -233,7 +257,7 @@ export function StyleguidePage() {
             <h2 id="sg-inputs" className="font-heading text-h2 text-fg">
               {t('styleguide.sections.inputs')}
             </h2>
-            <Card className="p-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <Card className="grid grid-cols-1 gap-6 p-6 md:grid-cols-2">
               <FormField
                 id="sg-name"
                 label="Full name / الاسم الكامل"
@@ -314,7 +338,7 @@ export function StyleguidePage() {
               {t('styleguide.sections.radix')}
             </h2>
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <Card className="p-6 flex flex-col gap-4">
+              <Card className="flex flex-col gap-4 p-6">
                 <h3 className="font-heading text-h3 text-fg">Tabs, Dialog, Dropdown & Tooltip</h3>
                 <Tabs defaultValue="web">
                   <TabsList>
@@ -364,14 +388,16 @@ export function StyleguidePage() {
                     </DropdownMenuContent>
                   </DropdownMenu>
 
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button variant="ghost" size="icon" aria-label="More information">
-                        <Info className="h-4 w-4" aria-hidden="true" />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>Tooltip using Ink 950 / Ink 50 tokens</TooltipContent>
-                  </Tooltip>
+                  <TooltipProvider delayDuration={200}>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button variant="ghost" size="icon" aria-label="More information">
+                          <Info className="h-4 w-4" aria-hidden="true" />
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>Tooltip using Ink 950 / Ink 50 tokens</TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
                 </div>
               </Card>
 
@@ -410,23 +436,23 @@ export function StyleguidePage() {
                 {t('common.conceptBadge')}
               </Badge>
               <Badge variant="danger">Action required</Badge>
-              <Badge variant="outline">DZD</Badge>
+              <Badge variant="outline">RTL + LTR</Badge>
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              <Card cutCorner className="hover:shadow-raised">
+              <SpotlightCard cutCorner className="hover:shadow-raised">
                 <CardHeader>
                   <span className="text-caption font-semibold uppercase tracking-wider text-accent-text">
                     PORTFOLIO · E-COMMERCE
                   </span>
-                  <CardTitle>Maibi — Cut-corner feature card</CardTitle>
+                  <CardTitle>Maibi — Spotlight Cut-corner card</CardTitle>
                   <CardDescription>
-                    Notice the top inline-end corner is cut to 4px while the other three corners
-                    stay 16px, mirroring automatically in Arabic RTL.
+                    Mouse-tracking X-Blue spotlight with top inline-end corner cut to 4px,
+                    mirroring automatically in Arabic RTL.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="h-28 rounded-control bg-bg-subtle border border-border flex items-center justify-center text-caption text-fg-muted">
+                  <div className="flex h-28 items-center justify-center rounded-control border border-border bg-bg-subtle text-caption text-fg-muted">
                     Project cover preview
                   </div>
                 </CardContent>
@@ -436,25 +462,111 @@ export function StyleguidePage() {
                     <ArrowRight className="h-4 w-4 rtl-flip" aria-hidden="true" />
                   </Button>
                 </CardFooter>
-              </Card>
+              </SpotlightCard>
 
-              <Card cutCorner raised className="bg-ink-950 text-white border-ink-800">
-                <CardHeader>
+              <SpotlightCard darkSurface cutCorner borderBeam raised>
+                <DottedGlowBackground />
+                <CardHeader className="relative z-10">
                   <span className="text-caption font-semibold uppercase tracking-wider text-xblue">
                     04 · LAUNCH
                   </span>
-                  <CardTitle className="text-white">Inverse Dark Feature Card</CardTitle>
+                  <CardTitle className="text-white">Inverse Dark Border-Beam Card</CardTitle>
                   <CardDescription className="text-ink-200">
-                    Used on high-emphasis process steps and dark proposal sections.
+                    Used on high-emphasis mission banners and dark CTAs.
                   </CardDescription>
                 </CardHeader>
-                <CardFooter>
+                <CardFooter className="relative z-10">
                   <Button variant="primary">
                     {t('common.startProject')}
                     <ArrowRight className="h-4 w-4 rtl-flip" aria-hidden="true" />
                   </Button>
                 </CardFooter>
-              </Card>
+              </SpotlightCard>
+            </div>
+          </section>
+
+          {/* 7. Modern Animated Icons & Interactive Comparison */}
+          <section aria-labelledby="sg-modern" className="flex flex-col gap-6">
+            <h2 id="sg-modern" className="font-heading text-h2 text-fg">
+              {t('styleguide.sections.modern')}
+            </h2>
+
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <SpotlightCard cutCorner className="p-6">
+                <h3 className="mb-4 font-heading text-h3 text-fg">
+                  Hover-Animated Duotone Icons & Counter
+                </h3>
+                <div className="flex flex-wrap gap-3">
+                  <DuotoneIconBadge size="lg">
+                    <AnimatedGlobeIcon size={24} />
+                  </DuotoneIconBadge>
+                  <DuotoneIconBadge size="lg">
+                    <AnimatedSmartphoneIcon size={24} />
+                  </DuotoneIconBadge>
+                  <DuotoneIconBadge size="lg">
+                    <AnimatedLayersIcon size={24} />
+                  </DuotoneIconBadge>
+                  <DuotoneIconBadge size="lg">
+                    <AnimatedSparklesIcon size={24} />
+                  </DuotoneIconBadge>
+                  <DuotoneIconBadge size="lg">
+                    <AnimatedCompassIcon size={22} />
+                  </DuotoneIconBadge>
+                  <DuotoneIconBadge size="lg">
+                    <AnimatedPenToolIcon size={22} />
+                  </DuotoneIconBadge>
+                  <DuotoneIconBadge size="lg">
+                    <AnimatedCodeIcon size={22} />
+                  </DuotoneIconBadge>
+                  <DuotoneIconBadge size="lg">
+                    <AnimatedRocketIcon size={22} />
+                  </DuotoneIconBadge>
+                  <DuotoneIconBadge size="lg">
+                    <AnimatedShieldCheckIcon size={22} />
+                  </DuotoneIconBadge>
+                </div>
+                <div className="mt-6 flex items-baseline gap-2 border-t border-border pt-4">
+                  <span className="font-heading text-h1 text-accent-text">
+                    <AnimatedNumber value={99} suffix="%" />
+                  </span>
+                  <span className="text-small text-fg-muted">
+                    Lighthouse Performance Score
+                  </span>
+                </div>
+              </SpotlightCard>
+
+              <BeforeAfterShowcase
+                className="min-h-[220px]"
+                beforeLabel="Wireframe"
+                afterLabel="CraftX UI"
+                beforeNode={
+                  <div className="flex h-full w-full flex-col justify-between bg-ink-100 p-6 text-ink-600 dark:bg-ink-800 dark:text-ink-300">
+                    <div className="h-4 w-32 rounded border border-dashed border-ink-400" />
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="h-20 rounded border border-dashed border-ink-400" />
+                      <div className="h-20 rounded border border-dashed border-ink-400" />
+                    </div>
+                  </div>
+                }
+                afterNode={
+                  <div className="flex h-full w-full flex-col justify-between bg-ink-950 p-6 text-white">
+                    <div className="flex items-center justify-between">
+                      <span className="font-heading text-small font-bold">CraftX Production</span>
+                      <span className="rounded-full bg-brand-xblue/25 px-2.5 py-0.5 text-[11px] text-sky-300">
+                        Live System
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="h-20 rounded-control border border-white/10 bg-ink-800/80 p-3">
+                        <span className="block h-2 w-14 rounded-full bg-brand-xblue" />
+                      </div>
+                      <div className="h-20 rounded-control border border-white/10 bg-ink-800/80 p-3">
+                        <span className="block h-2 w-10 rounded-full bg-emerald-400" />
+                      </div>
+                    </div>
+                  </div>
+                }
+              />
             </div>
           </section>
         </div>

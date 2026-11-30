@@ -1,5 +1,7 @@
+import { BadgeCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import { DuotoneIconBadge } from '@/components/icons/DuotoneIconBadge';
 import { MotionReveal } from '@/components/motion/MotionReveal';
 
 interface ClientLogoItem {
@@ -15,14 +17,14 @@ const CLIENT_LOGOS: readonly ClientLogoItem[] = [
     id: 'maibi',
     src: '/assets/clients/maibi.png',
     alt: 'Maibi',
-    to: '/portfolio/maibi',
+    to: '/#portfolio',
     heightClass: 'h-10 sm:h-12',
   },
   {
     id: 'foda',
     src: '/assets/clients/foda.png',
     alt: 'Foda',
-    to: '/portfolio/foda',
+    to: '/#portfolio',
     heightClass: 'h-8 sm:h-10',
   },
 ] as const;
@@ -47,7 +49,7 @@ function ClientLogoItemView({
       tabIndex={isDuplicate ? -1 : undefined}
       aria-hidden={isDuplicate || undefined}
       aria-label={isDuplicate ? undefined : logo.alt}
-      className="group mx-8 inline-flex shrink-0 items-center justify-center py-2 transition-transform duration-base ease-craft hover:scale-105 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-xblue/40 rounded-[6px] sm:mx-12"
+      className="group mx-6 inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[8px] py-2 transition-transform duration-base ease-craft hover:scale-105 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-xblue/40 sm:mx-12"
     >
       <img
         src={logo.src}
@@ -63,8 +65,8 @@ function ClientLogoItemView({
 }
 
 /**
- * Trusted clients strip featuring Maibi and Foda logos in their original colors,
- * without frames or descriptive text, in a continuous marquee slide.
+ * Trusted clients strip featuring Maibi and Foda logos in their original colors
+ * in a continuous marquee slide.
  */
 export function ClientsStrip() {
   const { t } = useTranslation();
@@ -72,15 +74,20 @@ export function ClientsStrip() {
   return (
     <section
       aria-labelledby="clients-strip-heading"
-      className="border-b border-border bg-bg-subtle py-10 lg:py-12"
+      className="relative border-b border-border bg-bg-subtle/80 py-8 sm:py-10 lg:py-12"
     >
       <div className="cx-container">
         <MotionReveal className="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
-          <div className="shrink-0 lg:w-56">
-            <h2 id="clients-strip-heading" className="font-heading text-small font-bold text-fg">
-              {t('clients.title')}
-            </h2>
-            <p className="mt-1 text-caption text-fg-muted">{t('clients.subtitle')}</p>
+          <div className="flex shrink-0 items-center gap-3 lg:w-64">
+            <DuotoneIconBadge size="sm">
+              <BadgeCheck className="h-4 w-4" aria-hidden="true" />
+            </DuotoneIconBadge>
+            <div>
+              <h2 id="clients-strip-heading" className="font-heading text-small font-bold text-fg">
+                {t('clients.title')}
+              </h2>
+              <p className="mt-0.5 text-caption text-fg-muted">{t('clients.subtitle')}</p>
+            </div>
           </div>
 
           <div

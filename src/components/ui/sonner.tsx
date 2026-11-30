@@ -1,13 +1,16 @@
 import { Toaster as SonnerToaster, type ToasterProps } from 'sonner';
+import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/contexts/useTheme';
 
 export function Toaster(props: ToasterProps) {
   const { theme } = useTheme();
+  const { i18n } = useTranslation();
+  const isRtl = i18n.dir() === 'rtl';
 
   return (
     <SonnerToaster
       theme={theme}
-      position="bottom-right"
+      position={isRtl ? 'bottom-left' : 'bottom-right'}
       toastOptions={{
         classNames: {
           toast:

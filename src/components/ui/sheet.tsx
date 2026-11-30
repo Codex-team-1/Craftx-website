@@ -45,7 +45,7 @@ export const SheetContent = React.forwardRef<
     <SheetPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed z-50 flex flex-col gap-6 bg-surface p-6 text-fg shadow-raised transition-transform duration-base ease-craft focus-visible:outline-none',
+        'fixed z-50 flex flex-col gap-6 overflow-y-auto bg-surface p-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-fg shadow-raised transition-transform duration-base ease-craft focus-visible:outline-none',
         sheetSideClasses[side],
         className,
       )}
@@ -55,8 +55,8 @@ export const SheetContent = React.forwardRef<
       <SheetPrimitive.Close
         aria-label={closeLabel}
         className={cn(
-          'absolute end-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-control text-fg-muted',
-          'transition-colors duration-fast hover:bg-surface-muted hover:text-fg',
+          'absolute end-4 top-[max(1rem,env(safe-area-inset-top))] inline-flex h-11 w-11 items-center justify-center rounded-control text-fg-muted',
+          'transition-all duration-fast hover:bg-surface-muted hover:text-fg active:scale-95',
           'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-xblue/40',
         )}
       >

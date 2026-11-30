@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { MotionReveal } from '@/components/motion/MotionReveal';
 import { TestimonialCard } from '@/components/sections/TestimonialCard';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
 interface TestimonialItem {
@@ -12,8 +13,7 @@ interface TestimonialItem {
 }
 
 /**
- * Swipeable testimonials row on mobile (CSS scroll-snap, zero auto-scroll)
- * and clean 3-column grid on desktop, with keyboard-accessible prev/next buttons.
+ * Swipeable testimonials row on mobile (CSS scroll-snap) and 3-column Spotlight grid on desktop.
  */
 export function TestimonialsSection() {
   const { t, i18n } = useTranslation();
@@ -37,13 +37,11 @@ export function TestimonialsSection() {
   const isRtl = i18n.dir() === 'rtl';
 
   return (
-    <section aria-labelledby="testimonials-heading" className="py-16 lg:py-24">
+    <section aria-labelledby="testimonials-heading" className="py-12 sm:py-16 lg:py-24">
       <div className="cx-container">
-        <MotionReveal className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div className="max-w-xl flex flex-col gap-3">
-            <span className="text-caption font-semibold text-accent-text">
-              {t('testimonials.eyebrow')}
-            </span>
+        <MotionReveal className="mb-8 flex flex-col justify-between gap-6 sm:mb-10 sm:flex-row sm:items-end">
+          <div className="flex max-w-xl flex-col items-start gap-3">
+            <Badge variant="accent">{t('testimonials.eyebrow')}</Badge>
             <h2 id="testimonials-heading" className="font-heading text-h1 text-fg">
               {t('testimonials.title')}
             </h2>
@@ -90,14 +88,24 @@ export function TestimonialsSection() {
           ref={trackRef}
           onScroll={(event) => {
             const container = event.currentTarget;
-            if (container.clientWidth > 0) {
-              const approx = Math.round(
-                Math.abs(container.scrollLeft) / (container.clientWidth * 0.85),
-              );
-              setActiveIndex(Math.min(items.length - 1, Math.max(0, approx)));
+            const containerRect = container.getBoundingClientRect();
+            const startEdge = isRtl ? containerRect.right : containerRect.left;
+            let closestIdx = 0;
+            let closestDist = Number.POSITIVE_INFINITY;
+            for (let i = 0; i < container.children.length; i += 1) {
+              const child = container.children.item(i) as HTMLElement | null;
+              if (!child) continue;
+              const childRect = child.getBoundingClientRect();
+              const childEdge = isRtl ? childRect.right : childRect.left;
+              const dist = Math.abs(childEdge - startEdge);
+              if (dist < closestDist) {
+                closestDist = dist;
+                closestIdx = i;
+              }
             }
+            setActiveIndex(Math.min(items.length - 1, Math.max(0, closestIdx)));
           }}
-          className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0"
+          className="cx-no-scrollbar -my-4 flex snap-x snap-mandatory gap-4 overflow-x-auto py-4 sm:gap-6 lg:my-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:py-0"
         >
           {items.map((item, index) => (
             <MotionReveal

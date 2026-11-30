@@ -1,13 +1,13 @@
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/500.css';
-@import '@fontsource/inter/600.css';
-@import '@fontsource/inter/700.css';
-@import '@fontsource/space-grotesk/500.css';
-@import '@fontsource/space-grotesk/700.css';
-@import '@fontsource/ibm-plex-sans-arabic/400.css';
-@import '@fontsource/ibm-plex-sans-arabic/500.css';
-@import '@fontsource/ibm-plex-sans-arabic/600.css';
-@import '@fontsource/ibm-plex-sans-arabic/700.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-700.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
 
 @tailwind base;
 @tailwind components;
@@ -43,6 +43,9 @@
     --cx-danger-soft: 253 236 236;
 
     --cx-shadow-raised: 0 8px 24px rgba(15, 23, 41, 0.1);
+    --cx-glow-xblue: 0 14px 40px -10px rgba(42, 79, 214, 0.24);
+    --cx-glass-bg: 255 255 255;
+    --cx-hairline: 15 23 41;
     --cx-duration-fast: 150ms;
     --cx-duration-base: 240ms;
     --cx-duration-slow: 360ms;
@@ -80,12 +83,17 @@
     --cx-danger-soft: 72 24 28;
 
     --cx-shadow-raised: 0 10px 28px rgba(0, 0, 0, 0.4);
+    --cx-glow-xblue: 0 16px 48px -10px rgba(63, 107, 250, 0.36);
+    --cx-glass-bg: 18 28 50;
+    --cx-hairline: 255 255 255;
     color-scheme: dark;
   }
 
   html {
     font-size: 16px;
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: 5rem;
   }
 
   body {
@@ -93,6 +101,7 @@
     color: rgb(var(--cx-fg));
     font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif;
     line-height: 1.625;
+    overflow-x: clip;
   }
 
   h1,
@@ -103,11 +112,11 @@
     color: rgb(var(--cx-fg));
   }
 
-  /* Arabic typography rules: IBM Plex Sans Arabic, no uppercase/letter-spacing, +10% line-height */
+  /* Arabic typography rules: IBM Plex Sans Arabic, no uppercase/letter-spacing, generous line-height */
   html[lang='ar'] body,
   html[dir='rtl'] body {
     font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
-    line-height: 1.875rem;
+    line-height: 1.75;
     letter-spacing: 0 !important;
   }
 
@@ -152,18 +161,27 @@
 }
 
 @layer utilities {
-  /* Page container: max 1200px, 24px mobile gutter / 64px desktop gutter */
+  /* Page container: max 1200px, safe-area aware mobile gutter / 64px desktop gutter */
   .cx-container {
     width: 100%;
     max-width: calc(1200px + 48px);
     margin-inline: auto;
-    padding-inline: 24px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  @media (min-width: 480px) {
+    .cx-container {
+      padding-left: max(24px, env(safe-area-inset-left));
+      padding-right: max(24px, env(safe-area-inset-right));
+    }
   }
 
   @media (min-width: 1024px) {
     .cx-container {
       max-width: calc(1200px + 128px);
-      padding-inline: 64px;
+      padding-left: max(64px, env(safe-area-inset-left));
+      padding-right: max(64px, env(safe-area-inset-right));
     }
   }
 
@@ -173,13 +191,16 @@
     border-start-end-radius: 4px;
   }
 
-  /* Mirror directional icons automatically in RTL */
+  /* Mirror directional icons automatically in RTL while preserving Tailwind translate utilities */
   .rtl-flip {
     transition: transform var(--cx-duration-fast) var(--cx-ease);
   }
 
   [dir='rtl'] .rtl-flip {
-    transform: scaleX(-1);
+    --tw-scale-x: -1;
+    transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y, 0))
+      rotate(var(--tw-rotate, 0)) skewX(var(--tw-skew-x, 0)) skewY(var(--tw-skew-y, 0))
+      scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y, 1));
   }
 
   /* Continuous horizontal marquee for trusted clients strip */
@@ -224,5 +245,115 @@
     .cx-marquee-track {
       animation: none;
     }
+  }
+
+  /* Modern glass & hairline metallic surface helpers */
+  .cx-glass {
+    background-color: rgb(var(--cx-glass-bg) / 0.72);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border-color: rgb(var(--cx-hairline) / 0.09);
+  }
+
+  .cx-hairline-divider {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(var(--cx-hairline) / 0.12) 20%,
+      rgba(63, 107, 250, 0.35) 50%,
+      rgb(var(--cx-hairline) / 0.12) 80%,
+      transparent 100%
+    );
+  }
+
+  /* Rotating border beam mask (Magic UI / Aceternity inspired) */
+  .cx-border-beam {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.25px;
+    pointer-events: none;
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .cx-border-beam::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 220%;
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg 265deg,
+      rgba(63, 107, 250, 0.25) 295deg,
+      #3f6bfa 330deg,
+      #93c5fd 348deg,
+      transparent 360deg
+    );
+    animation: cx-beam-spin 7s linear infinite;
+  }
+
+  /* Specular button shimmer sweep */
+  @keyframes cx-specular-sweep {
+    0% {
+      transform: translateX(-140%) skewX(-18deg);
+    }
+    100% {
+      transform: translateX(240%) skewX(-18deg);
+    }
+  }
+
+  .cx-btn-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cx-btn-shimmer::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.28) 50%,
+      transparent 100%
+    );
+    transform: translateX(-140%) skewX(-18deg);
+    pointer-events: none;
+  }
+
+  .cx-btn-shimmer:hover::after {
+    animation: cx-specular-sweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Subtle dot-matrix background utility */
+  .cx-dot-matrix {
+    background-image: radial-gradient(rgb(var(--cx-hairline) / 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cx-border-beam::before,
+    .cx-btn-shimmer:hover::after {
+      animation: none;
+    }
+  }
+
+  /* Hide native scrollbars on swipeable mobile carousels while preserving scroll-snap */
+  .cx-no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .cx-no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

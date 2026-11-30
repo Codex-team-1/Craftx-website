@@ -21,10 +21,7 @@ const fr = {
     menuOpen: 'Ouvrir le menu de navigation',
     menuClose: 'Fermer le menu de navigation',
     loading: 'Chargement...',
-    startingFrom: 'À partir de',
-    dzd: 'DZD',
     weeks: 'semaines',
-    requestQuote: 'Demander un devis',
     visitLiveSite: 'Visiter le site',
     allServices: 'Tous les services',
     allProjects: 'Tous les projets',
@@ -38,7 +35,6 @@ const fr = {
     cta: 'Démarrer un projet',
   },
   hero: {
-    badge: 'SITE WEB · MOBILE · UI/UX · BRANDING',
     titleStart: 'Des produits numériques',
     titleHighlight: 'dignes de confiance.',
     subtitle:
@@ -48,6 +44,11 @@ const fr = {
     visualMeaning: 'Le design rencontre le code.',
     visualSubmeaning: 'Courbe humaine × précision technique',
     quickLinksLabel: 'Expertises clés :',
+    showcaseTabs: {
+      brand: 'Identité',
+      web: 'Système Web',
+      mobile: 'App Mobile',
+    },
   },
   clients: {
     title: 'Ils nous ont fait confiance',
@@ -64,12 +65,17 @@ const fr = {
       'De la phase de cadrage jusqu’au déploiement et au suivi technique, nous réunissons design et ingénierie.',
     overviewTitle: 'Des services pensés pour la clarté et la croissance',
     overviewSubtitle:
-      'Chaque mission repose sur un périmètre clair, des tarifs transparents en DZD et une exécution trilingue.',
+      'Chaque mission repose sur un périmètre clair, des jalons transparents et une exécution trilingue.',
     deliverablesTitle: 'Ce qui est inclus',
     timelineLabel: 'Délai habituel',
-    investmentLabel: 'Budget de départ',
     idealForTitle: 'Idéal pour',
     relatedWorkTitle: 'Projets associés',
+    interactiveLabels: {
+      performance: 'Core Web Vitals',
+      mobileOrder: 'Suivi en temps réel',
+      designTokens: 'Tokens RTL + LTR',
+      brandGeometry: 'Géométrie de précision',
+    },
     items: {
       'web-development': {
         title: 'Développement Web',
@@ -140,8 +146,11 @@ const fr = {
   portfolio: {
     eyebrow: 'RÉALISATIONS',
     title: 'Des projets conçus avec exigence.',
+    homeSubtitle:
+      'Produits web et mobiles sélectionnés, pensés pour la clarté, la rapidité et la fiabilité.',
     subtitle:
       'Projets clients livrés et concepts internes illustrant notre niveau de finition.',
+    seeMore: 'Voir plus de projets',
     pageTitle: 'Nos Réalisations & Études de Cas',
     pageSubtitle:
       'Découvrez comment nous aidons les entreprises à résoudre leurs défis produit et marque.',
@@ -296,25 +305,6 @@ const fr = {
         description: 'Arabe RTL, français et anglais intégrés nativement dès le premier jour.',
       },
     ],
-    teamTitle: 'L’équipe derrière votre projet',
-    teamSubtitle: 'Des profils seniors impliqués directement du brief au lancement.',
-    members: {
-      founderEng: {
-        name: 'Yacine B.',
-        role: 'Lead Ingénieur & Co-fondateur',
-        bio: 'Architecte React & TypeScript axé sur la performance, l’accessibilité et la maintenabilité.',
-      },
-      designLead: {
-        name: 'Sarah M.',
-        role: 'Designer UI/UX & Identité',
-        bio: 'Spécialiste des interfaces trilingues, systèmes de design Figma et identités de marque.',
-      },
-      mobileEng: {
-        name: 'Amine K.',
-        role: 'Ingénieur Mobile & Front-End',
-        bio: 'Développe des applications Android/iOS fluides et des micro-interactions soignées.',
-      },
-    },
   },
   testimonials: {
     eyebrow: 'RETOURS CLIENTS',
@@ -337,74 +327,11 @@ const fr = {
       },
       {
         quote:
-          'Calendrier tenu, tarifs clairs en DZD et zéro jargon inutile. Chaque étape a été livrée à la date prévue.',
+          'Calendrier tenu, périmètre limpide et zéro jargon inutile. Chaque étape a été livrée à la date prévue.',
         author: 'Mehdi R.',
         role: 'Fondateur, PME partenaire à Alger',
       },
     ],
-  },
-  pricing: {
-    eyebrow: 'FORMULES TRANSPARENTES',
-    title: 'Des budgets de départ clairs en DZD.',
-    subtitle:
-      'Chaque projet est chiffré selon vos besoins réels. Ces repères vous aident à planifier sereinement.',
-    note: 'Modalités habituelles : 40 % au lancement, 30 % à la validation design, 30 % à la mise en ligne.',
-    estimator: {
-      eyebrow: 'PÉRIMÈTRE & INVESTISSEMENT',
-      title: 'Estimez votre projet en DZD',
-      subtitle:
-        'Sélectionnez vos livrables et le nombre de langues pour obtenir un délai et un budget estimatifs.',
-      servicesLabel: '1. Services souhaités',
-      languagesLabel: '2. Couverture multilingue',
-      languageOptions: {
-        one: '1 langue',
-        two: '2 langues',
-        three: 'AR + FR + EN',
-      },
-      maintenanceLabel: 'Inclure 3 mois de support prioritaire et mises à jour',
-      maintenanceHelper: 'Suivi continu, sauvegardes et petites évolutions (+25 000 DZD).',
-      summaryTitle: 'Estimation du périmètre',
-      estimatedInvestment: 'Budget de départ estimé',
-      estimatedTimeline: 'Délai estimé',
-      milestonesLabel: 'Échéancier',
-      milestonesValue: '40 % lancement · 30 % design · 30 % mise en ligne',
-      cta: 'Continuer avec ce périmètre',
-      emptyPrompt: 'Sélectionnez au moins un service pour calculer une estimation.',
-      briefPrefix: 'Estimation sélectionnée :',
-    },
-    tiers: {
-      starter: {
-        name: 'Starter',
-        description: 'Idéal pour lancer une marque soignée ou un site vitrine essentiel.',
-        features: [
-          'Logo & kit de marque OU site vitrine une page',
-          'Mise en page responsive mobile-first',
-          '1 langue au choix (AR, FR ou EN)',
-          'Bases SEO et intégration WhatsApp',
-        ],
-      },
-      business: {
-        name: 'Business',
-        badge: 'Le plus choisi',
-        description: 'Site complet multi-pages et système UI/UX pour entreprises en croissance.',
-        features: [
-          'Design UI/UX sur mesure sous Figma',
-          'Site React multi-pages (jusqu’à 6 pages)',
-          'Version bilingue ou trilingue (AR RTL + FR + EN)',
-          'SEO technique, analytique & 30 jours de support',
-        ],
-      },
-      custom: {
-        name: 'Sur mesure',
-        description: 'Plateforme web avancée, e-commerce ou application mobile Android & iOS.',
-        features: [
-          'Découverte complète, UI/UX et architecture dédiée',
-          'Application web ou mobile cross-plateforme',
-          'Design system complet avec parité RTL',
-          'Feuille de route par sprints et maintenance optionnelle',
-        ],
-      },
-    },
   },
   faq: {
     eyebrow: 'QUESTIONS FRÉQUENTES',
@@ -414,11 +341,6 @@ const fr = {
         question: 'Quels sont les délais pour un site web ou une application mobile ?',
         answer:
           'Une identité visuelle prend 2 à 3 semaines, un site vitrine 3 à 6 semaines, et une application web ou mobile sur mesure 6 à 10 semaines selon les fonctionnalités.',
-      },
-      {
-        question: 'Comment fonctionnent les modalités de paiement ?',
-        answer:
-          'La facturation se fait en DZD par jalons clairs : généralement 40 % au démarrage, 30 % à la validation des maquettes et 30 % à la mise en production.',
       },
       {
         question: 'Gérez-vous le nom de domaine et l’hébergement ?',
@@ -449,7 +371,7 @@ const fr = {
     eyebrow: 'CONTACT',
     title: 'Parlons de votre projet.',
     subtitle:
-      'Partagez vos objectifs, délais et budget estimé. Réponse sous un jour ouvré en arabe, français ou anglais.',
+      'Partagez vos objectifs et vos délais. Réponse sous un jour ouvré en arabe, français ou anglais.',
     formTitle: 'Envoyer un brief projet',
     fields: {
       name: {
@@ -472,16 +394,6 @@ const fr = {
           full: 'Produit complet (Design + Dev)',
         },
       },
-      budget: {
-        label: 'Budget estimé (DZD)',
-        placeholder: 'Choisir une tranche',
-        options: {
-          starter: '85 000 – 150 000 DZD',
-          business: '150 000 – 300 000 DZD',
-          custom: '300 000+ DZD',
-          unsure: 'À définir ensemble',
-        },
-      },
       message: {
         label: 'Détails du projet',
         placeholder: 'Décrivez votre besoin, les fonctionnalités clés et votre date cible...',
@@ -491,7 +403,6 @@ const fr = {
       nameRequired: 'Veuillez saisir votre nom (au moins 2 caractères).',
       contactRequired: 'Veuillez indiquer un e-mail ou numéro de téléphone valide.',
       serviceRequired: 'Veuillez sélectionner un service.',
-      budgetRequired: 'Veuillez indiquer une tranche budgétaire.',
       messageRequired: 'Veuillez décrire brièvement votre projet (10 caractères min.).',
     },
     submit: 'Envoyer la demande',
@@ -523,9 +434,7 @@ const fr = {
     servicesTitle: 'Services',
     contactTitle: 'Nous contacter',
     locationLabel: 'Alger, Algérie',
-    languagesNote: 'Nous travaillons en arabe, français et anglais.',
     copyright: '© {{year}} CraftX Team. Tous droits réservés.',
-    styleguideLink: 'Système de design',
     servicesLinks: {
       web: 'Développement Web',
       mobile: 'Applications Mobiles',
@@ -551,6 +460,7 @@ const fr = {
       inputs: 'Champs de formulaire et validation',
       radix: 'Primitives interactives (Radix / shadcn)',
       cards: 'Cartes à angle coupé et badges',
+      modern: 'Animations, Arrière-plans & Icônes animées',
     },
   },
 } as const;

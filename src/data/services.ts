@@ -10,7 +10,6 @@ export interface ServiceItem {
   slug: ServiceSlug;
   number: string;
   icon: ServiceIconKey;
-  startingPriceDzd: string;
   timelineWeeks: string;
   relatedProjects: readonly string[];
 }
@@ -20,7 +19,6 @@ export const SERVICES_DATA: readonly ServiceItem[] = [
     slug: 'web-development',
     number: '01',
     icon: 'globe',
-    startingPriceDzd: '120,000',
     timelineWeeks: '3–6',
     relatedProjects: ['maibi', 'nawat'],
   },
@@ -28,7 +26,6 @@ export const SERVICES_DATA: readonly ServiceItem[] = [
     slug: 'mobile-apps',
     number: '02',
     icon: 'smartphone',
-    startingPriceDzd: '280,000',
     timelineWeeks: '6–10',
     relatedProjects: ['foda', 'maibi'],
   },
@@ -36,7 +33,6 @@ export const SERVICES_DATA: readonly ServiceItem[] = [
     slug: 'ui-ux-design',
     number: '03',
     icon: 'layers',
-    startingPriceDzd: '85,000',
     timelineWeeks: '2–4',
     relatedProjects: ['nawat', 'foda'],
   },
@@ -44,7 +40,6 @@ export const SERVICES_DATA: readonly ServiceItem[] = [
     slug: 'branding',
     number: '04',
     icon: 'sparkles',
-    startingPriceDzd: '65,000',
     timelineWeeks: '2–3',
     relatedProjects: ['tayba', 'nawat'],
   },

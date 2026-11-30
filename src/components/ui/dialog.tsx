@@ -32,8 +32,8 @@ export const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed start-1/2 top-1/2 z-50 grid w-[calc(100%-2rem)] max-w-lg -translate-y-1/2 ltr:-translate-x-1/2 rtl:translate-x-1/2',
-        'cx-cut-card gap-4 border border-border bg-surface p-6 text-fg shadow-raised',
+        'fixed inset-0 z-50 flex h-dvh w-full max-w-none flex-col gap-4 overflow-y-auto rounded-none border-0 bg-surface p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-fg shadow-raised',
+        'sm:inset-auto sm:start-1/2 sm:top-1/2 sm:grid sm:h-auto sm:max-h-[90dvh] sm:w-[calc(100%-2rem)] sm:max-w-lg sm:-translate-y-1/2 sm:ltr:-translate-x-1/2 sm:rtl:translate-x-1/2 sm:cx-cut-card sm:border sm:border-border sm:p-6',
         'focus-visible:outline-none',
         className,
       )}
@@ -43,12 +43,12 @@ export const DialogContent = React.forwardRef<
       <DialogPrimitive.Close
         aria-label="Close"
         className={cn(
-          'absolute end-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-fg-muted',
-          'transition-colors duration-fast hover:bg-surface-muted hover:text-fg',
+          'absolute end-4 top-[max(0.75rem,env(safe-area-inset-top))] sm:top-4 inline-flex h-11 w-11 items-center justify-center rounded-control text-fg-muted',
+          'transition-all duration-fast hover:bg-surface-muted hover:text-fg active:scale-95',
           'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-xblue/40',
         )}
       >
-        <X className="h-4 w-4" aria-hidden="true" />
+        <X className="h-5 w-5" aria-hidden="true" />
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>
   </DialogPortal>
@@ -56,7 +56,7 @@ export const DialogContent = React.forwardRef<
 DialogContent.displayName = DialogPrimitive.Content.displayName;
 
 export const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn('flex flex-col gap-1.5 text-start', className)} {...props} />
+  <div className={cn('flex flex-col gap-1.5 pe-12 text-start', className)} {...props} />
 );
 DialogHeader.displayName = 'DialogHeader';
 

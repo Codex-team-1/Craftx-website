@@ -21,10 +21,7 @@ const en = {
     menuOpen: 'Open navigation menu',
     menuClose: 'Close navigation menu',
     loading: 'Loading...',
-    startingFrom: 'Starting from',
-    dzd: 'DZD',
     weeks: 'weeks',
-    requestQuote: 'Request a quote',
     visitLiveSite: 'Visit live site',
     allServices: 'All services',
     allProjects: 'All projects',
@@ -38,7 +35,6 @@ const en = {
     cta: 'Start a project',
   },
   hero: {
-    badge: 'WEB · MOBILE · UI/UX · BRANDING',
     titleStart: 'Build digital products',
     titleHighlight: 'people trust.',
     subtitle:
@@ -48,6 +44,11 @@ const en = {
     visualMeaning: 'Craft meets code.',
     visualSubmeaning: 'Human curve × precise engineering',
     quickLinksLabel: 'Core disciplines:',
+    showcaseTabs: {
+      brand: 'Identity',
+      web: 'Web System',
+      mobile: 'Mobile Flow',
+    },
   },
   clients: {
     title: 'Who trusted Us',
@@ -64,12 +65,17 @@ const en = {
       'From initial product discovery to launch and ongoing support, we handle design and engineering under one roof.',
     overviewTitle: 'Digital services built for clarity and growth',
     overviewSubtitle:
-      'Every engagement starts with clear scope, transparent milestones in DZD, and trilingual execution.',
+      'Every engagement starts with clear scope, transparent milestones, and trilingual execution.',
     deliverablesTitle: "What's included",
     timelineLabel: 'Typical timeline',
-    investmentLabel: 'Starting investment',
     idealForTitle: 'Ideal for',
     relatedWorkTitle: 'Related work',
+    interactiveLabels: {
+      performance: 'Core Web Vitals',
+      mobileOrder: 'Live order dispatch',
+      designTokens: 'Tokenized RTL + LTR',
+      brandGeometry: 'Precision geometry',
+    },
     items: {
       'web-development': {
         title: 'Web Development',
@@ -140,8 +146,11 @@ const en = {
   portfolio: {
     eyebrow: 'SELECTED WORK',
     title: 'Projects built with craft and intent.',
+    homeSubtitle:
+      'Selected web and mobile deliveries built for clarity, speed, and everyday trust.',
     subtitle:
       'Real client deliveries alongside internal concept explorations demonstrating our standards.',
+    seeMore: 'See more projects',
     pageTitle: 'Our Work & Case Studies',
     pageSubtitle:
       'Explore how we partner with teams to solve product, engineering, and brand challenges.',
@@ -296,25 +305,6 @@ const en = {
         description: 'Arabic RTL, French, and English considered from day one—never bolted on.',
       },
     ],
-    teamTitle: 'The people behind your project',
-    teamSubtitle: 'Senior builders working directly with you from brief to launch.',
-    members: {
-      founderEng: {
-        name: 'Yacine B.',
-        role: 'Lead Engineer & Co-Founder',
-        bio: 'Full-stack React & TypeScript architect focused on speed, accessibility, and clean systems.',
-      },
-      designLead: {
-        name: 'Sarah M.',
-        role: 'UI/UX & Brand Designer',
-        bio: 'Specializes in trilingual product interfaces, Figma design systems, and sharp brand identities.',
-      },
-      mobileEng: {
-        name: 'Amine K.',
-        role: 'Mobile & Front-End Engineer',
-        bio: 'Crafts smooth Android/iOS experiences and fluid motion interactions.',
-      },
-    },
   },
   testimonials: {
     eyebrow: 'CLIENT FEEDBACK',
@@ -337,74 +327,11 @@ const en = {
       },
       {
         quote:
-          'Clear timeline, honest pricing in DZD, and zero technical headaches. Every milestone was delivered right when promised.',
+          'Clear timeline, transparent scope, and zero technical headaches. Every milestone was delivered right when promised.',
         author: 'Mehdi R.',
         role: 'Founder, Algiers SME Partner',
       },
     ],
-  },
-  pricing: {
-    eyebrow: 'TRANSPARENT PACKAGES',
-    title: 'Clear starting investments in DZD.',
-    subtitle:
-      'Every project is scoped to your exact needs. These starting packages help you plan your budget early.',
-    note: 'Typical payment schedule: 40% at kickoff, 30% at design approval, 30% at launch.',
-    estimator: {
-      eyebrow: 'SCOPE & INVESTMENT',
-      title: 'Estimate your project scope in DZD',
-      subtitle:
-        'Select the deliverables and language coverage you need to preview timeline and starting budget.',
-      servicesLabel: '1. Choose services',
-      languagesLabel: '2. Script & language coverage',
-      languageOptions: {
-        one: '1 language',
-        two: '2 languages',
-        three: 'AR + FR + EN',
-      },
-      maintenanceLabel: 'Include 3-month priority support & updates',
-      maintenanceHelper: 'Adds ongoing monitoring, backups, and minor iterations (+25,000 DZD).',
-      summaryTitle: 'Estimated Scope',
-      estimatedInvestment: 'Estimated starting total',
-      estimatedTimeline: 'Estimated timeline',
-      milestonesLabel: 'Milestones',
-      milestonesValue: '40% kickoff · 30% design · 30% launch',
-      cta: 'Continue with this scope',
-      emptyPrompt: 'Select at least one service to calculate an estimate.',
-      briefPrefix: 'Scope estimate selected:',
-    },
-    tiers: {
-      starter: {
-        name: 'Starter',
-        description: 'Ideal for startups or professionals needing a sharp brand or landing presence.',
-        features: [
-          'Logo & core brand kit OR single-page showcase site',
-          'Responsive mobile-first layout',
-          '1 working language (AR, FR, or EN)',
-          'SEO basics & WhatsApp contact integration',
-        ],
-      },
-      business: {
-        name: 'Business',
-        badge: 'Most Popular',
-        description: 'Complete multi-page website and UI/UX system for growing Algerian companies.',
-        features: [
-          'Custom UI/UX design in Figma',
-          'Multi-page React site (up to 6 pages)',
-          'Bilingual or Trilingual (AR RTL + FR + EN)',
-          'Technical SEO, analytics & 30-day launch support',
-        ],
-      },
-      custom: {
-        name: 'Custom',
-        description: 'Tailored web platform, e-commerce, or Android & iOS mobile application.',
-        features: [
-          'End-to-end discovery, UI/UX & architecture',
-          'Custom web app or cross-platform mobile app',
-          'Full design system & full RTL parity',
-          'Dedicated sprint roadmap & ongoing retainer option',
-        ],
-      },
-    },
   },
   faq: {
     eyebrow: 'FAQ',
@@ -414,11 +341,6 @@ const en = {
         question: 'How long does a typical website or mobile app take?',
         answer:
           'Branding packages take 2–3 weeks, marketing websites typically launch in 3–6 weeks, and custom web or mobile apps run 6–10 weeks depending on scope and integrations.',
-      },
-      {
-        question: 'How do your payment terms work?',
-        answer:
-          'We invoice in DZD across clear milestones: usually 40% at project kickoff, 30% upon design approval, and 30% on final delivery and launch.',
       },
       {
         question: 'Do you handle domain names and hosting?',
@@ -449,7 +371,7 @@ const en = {
     eyebrow: 'CONTACT US',
     title: 'Start a conversation.',
     subtitle:
-      'Share your goals, timeline, and budget range. We respond within one working day in Arabic, French, or English.',
+      'Share your goals and timeline. We respond within one working day in Arabic, French, or English.',
     formTitle: 'Send a project brief',
     fields: {
       name: {
@@ -472,16 +394,6 @@ const en = {
           full: 'Full Product (Design + Dev)',
         },
       },
-      budget: {
-        label: 'Estimated budget (DZD)',
-        placeholder: 'Select a range',
-        options: {
-          starter: '85,000 – 150,000 DZD',
-          business: '150,000 – 300,000 DZD',
-          custom: '300,000+ DZD',
-          unsure: 'Not sure yet — help me scope',
-        },
-      },
       message: {
         label: 'Project details',
         placeholder: 'Tell us what you are building, key features, and your target launch date...',
@@ -491,7 +403,6 @@ const en = {
       nameRequired: 'Please enter your name (at least 2 characters).',
       contactRequired: 'Please enter a valid email address or phone number.',
       serviceRequired: 'Please choose a service.',
-      budgetRequired: 'Please select an estimated budget range.',
       messageRequired: 'Please share a brief description (at least 10 characters).',
     },
     submit: 'Send project brief',
@@ -523,9 +434,7 @@ const en = {
     servicesTitle: 'Services',
     contactTitle: 'Get in touch',
     locationLabel: 'Algiers, Algeria',
-    languagesNote: 'We work in Arabic, French, and English.',
     copyright: '© {{year}} CraftX Team. All rights reserved.',
-    styleguideLink: 'Design System',
     servicesLinks: {
       web: 'Web Development',
       mobile: 'Mobile Apps',
@@ -551,6 +460,7 @@ const en = {
       inputs: 'Form Controls & Validation',
       radix: 'Interactive Primitives (Radix / shadcn)',
       cards: 'Cut-Corner Cards & Badges',
+      modern: 'Modern Motion, Backgrounds & Animated Icons',
     },
   },
 } as const;

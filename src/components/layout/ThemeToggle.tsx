@@ -1,5 +1,5 @@
-import { Moon, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { AnimatedSunMoonIcon } from '@/components/icons/AnimatedIcons';
 import { Button } from '@/components/ui/button';
 import { useTheme } from '@/contexts/useTheme';
 
@@ -11,7 +11,8 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
   const { theme, toggleTheme } = useTheme();
   const { t } = useTranslation();
 
-  const label = theme === 'dark' ? t('common.themeToggleLight') : t('common.themeToggleDark');
+  const isDark = theme === 'dark';
+  const label = isDark ? t('common.themeToggleLight') : t('common.themeToggleDark');
 
   return (
     <Button
@@ -23,11 +24,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       title={label}
       className={className}
     >
-      {theme === 'dark' ? (
-        <Sun className="h-4 w-4" aria-hidden="true" />
-      ) : (
-        <Moon className="h-4 w-4" aria-hidden="true" />
-      )}
+      <AnimatedSunMoonIcon isDark={isDark} />
     </Button>
   );
 }
